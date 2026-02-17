@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 | Page Not Found</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="404.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-image {
+            max-width: 260px;
+            margin-bottom: 1.5rem;
+        }
+
+        .error-page h1 {
+            color: #005f6b;
+            font-weight: 700;
+        }
+
+        .error-page h3 {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .error-page p {
+            max-width: 420px;
+            margin: 1rem auto 2rem;
+            opacity: 0.8;
+        }
+ /* Background logo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("Images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 0.7rem 2rem;
+            background-color: #ff6b35;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            background-color: #e65c2c;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="error-page">
+        <div class="container text-center">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/7465/7465751.png" alt="404 Error" class="error-image" />
+
+            <h1>404</h1>
+            <h3>Page Not Found</h3>
+
+            <p>
+                The page you are looking for doesn’t exist or is currently under
+                development.
+            </p>
+
+            <a href="index.html" class="btn-home">
+                Back to Home
+            </a>
+
+        </div>
+    </section>
+
+</body>
+
+</html>

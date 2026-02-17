@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass Housing Society | Premium Real Estate</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #005f6b;
+            --accent-color: #ff6b35;
+            --text-dark: #1a1a1a;
+
+        }
+
+        .dark-mode {
+            --primary-color: #000000;
+            --secondary-color: #0a0a0a;
+            --accent-color: #ff6b35;
+            --text-dark: #ffffff;
+            --text-light: #cccccc;
+            --light-bg: #1a1a1a;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+             font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--primary-color);
+            line-height: 1.6;
+            font-size: 16px;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Typography with specified sizes */
+        h1 {
+            font-size: 40px;
+            font-weight: 700;
+            /* line-height: 1.2; */
+        }
+
+        h2 {
+            font-size: 34px;
+            font-weight: 600;
+            /* line-height: 1.3; */
+        }
+
+        h3 {
+            font-size: 26px;
+            font-weight: 600;
+            /* line-height: 1.3; */
+        }
+
+        h4 {
+            font-size: 21px;
+            font-weight: 600;
+            /* line-height: 1.3; */
+        }
+
+        h5,
+        h6 {
+            font-size: 19px;
+            font-weight: 600;
+            /* line-height: 1.3; */
+        }
+
+        p,
+        li,
+        span,
+        a {
+            font-size: 18px;
+            /* line-height: 1.6; */
+        }
+
+        /* Section spacing */
+        section {
+
+            padding: 35px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("Images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 600px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .dark-mode body::before {
+            background-image: url("Images/colored-logo[1].png");
+        }
+
+        /* IMPROVED NAVBAR STYLES */
+        .navbar {
+            background-color: var(--secondary-color) !important;
+            padding: 8px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        /* Logo with text styling - LEFT CORNER */
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .navbar-brand img {
+            height: 45px;
+            width: 45px;
+            margin-right: 10px;
+        }
+
+        .navbar-brand .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            text-align: left;
+        }
+
+        .navbar-brand .logo-text .main-text {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .navbar-brand .logo-text .sub-text {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Navbar container - NO SPACING AT CORNERS */
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 15px;
+            max-width: 100%;
+        }
+
+        /* Navigation Menu - CENTERED */
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            margin: 0;
+        }
+
+        .nav-item {
+            margin: 0 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 8px 12px !important;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 18px;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white !important;
+        }
+
+        .dropdown-menu {
+            background-color: var(--primary-color);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            min-width: 220px;
+            padding: 8px 0;
+            margin-top: 8px !important;
+            opacity: 0;
+            transform: translateY(10px);
+            visibility: hidden;
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .dark-mode .dropdown-menu {
+            background-color: white;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .dark-mode .blog-hero h1 {
+            color: white;
+        }
+
+        .dark-mode .blog-hero p {
+            color: white;
+        }
+
+        .dark-mode .article-body h2 {
+            color: white;
+        }
+
+        .dark-mode .property-showcase h2 {
+            color: white;
+        }
+
+        .dark-mode .comments-cta h2 {
+            color: white;
+        }
+
+        .dropdown-item {
+            color: var(--text-dark);
+            padding: 12px 20px;
+            font-size: 16px;
+            transition: var(--transition);
+            border-radius: 6px;
+            margin: 2px 8px;
+            width: calc(100% - 16px);
+            line-height: 1.4;
+        }
+
+        .dark-mode .dropdown-item {
+            color: var(--dark-text);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .dropdown-toggle::after {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* Right Side Actions */
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 0;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Mobile Dark Mode Toggle - Positioned beside hamburger */
+        .mobile-toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+            margin-right: 10px;
+        }
+
+        .mobile-dark-mode-toggle {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .mobile-dark-mode-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Register Button */
+        .register-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+
+        .register-btn:hover {
+            background-color: #e55a2e;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* IMPROVED Mobile Toggle Button */
+        .navbar-toggler {
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            padding: 8px 12px;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            position: relative;
+            border-radius: 6px;
+            line-height: 1;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .navbar-toggler .navbar-toggler-icon {
+            display: none !important;
+        }
+
+        .navbar-toggler .custom-toggler-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 19px;
+            transition: var(--transition);
+            line-height: 1;
+        }
+
+        .navbar-toggler.collapsed .custom-toggler-icon i.fa-times {
+            display: none;
+        }
+
+        .navbar-toggler:not(.collapsed) .custom-toggler-icon i.fa-bars {
+            display: none;
+        }
+
+        /* Mobile Menu Content */
+        .navbar-collapse {
+            background-color: var(--secondary-color);
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-get-started {
+            margin-left: 0;
+        }
+
+        .mobile-get-started .register-btn {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);
+            line-height: 1.2;
+        }
+
+        .mobile-get-started .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.4);
+        }
+
+
+        /* REDUCED FOOTER SIZE */
+        .new-footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top:30px;
+            width: 100%;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .footer-column {
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+            line-height: 1.3;
+        }
+
+
+
+        /* Column 1: Images Gallery - EQUAL HEIGHT */
+        .footer-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .footer-image {
+            border-radius: 6px;
+            overflow: hidden;
+            height: 80px;
+            width: 100%;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .footer-image:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .footer-image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Column 2: Icon Links */
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 3px 0;
+            line-height: 1.4;
+        }
+
+    
+        .footer-links a i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Column 3: Useful Links with Social Icons */
+        .useful-links {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .useful-links li {
+            margin-bottom: 12px;
+        }
+
+        .useful-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+            padding: 3px 0;
+            line-height: 1.4;
+        }
+
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Column 4: Address */
+        .footer-address {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        .footer-address p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.6;
+        }
+
+        .icon-styles {
+            margin-right: 10px;
+            margin-top:6px;
+            flex-shrink: 0;
+            font-size: 16px;
+            color: var(--accent-color);
+        }
+
+        .footer-address strong {
+            color: white;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+            line-height: 1.3;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            width: 100%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        /* Desktop */
+        @media (min-width: 992px) {
+            .navbar-toggler {
+                display: none;
+            }
+
+            .navbar-collapse {
+                display: flex !important;
+                background-color: transparent;
+                padding: 0;
+                margin-top: 0;
+                box-shadow: none;
+            }
+
+            .mobile-toggle-container {
+                display: none !important;
+            }
+
+            .mobile-get-started {
+                display: none !important;
+            }
+
+            .navbar-nav {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            /* Make footer columns equal width */
+            .new-footer .col-lg-3 {
+                width: 25%;
+                flex: 0 0 25%;
+                max-width: 25%;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 1199px) and (min-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            h3 {
+                font-size: 24px;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+
+            .stat-item {
+                flex-basis: 30%;
+                margin-bottom: 20px;
+            }
+
+            .nav-link {
+                padding: 6px 10px !important;
+                font-size: 15px;
+            }
+
+            .navbar-brand .logo-text .main-text {
+                font-size: 20px;
+            }
+
+            .footer-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-image {
+                height: 70px;
+            }
+
+            /* Make footer columns equal width on tablet */
+            .new-footer .col-md-6 {
+                width: 50%;
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 991px) {
+            .navbar-actions {
+                display: none !important;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                margin: 0;
+            }
+
+            .nav-item {
+                margin: 5px 0;
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 10px 16px !important;
+                width: 100%;
+                text-align: left;
+                border-radius: 6px;
+            }
+
+            .dropdown-menu {
+                position: static !important;
+                float: none !important;
+                width: 100%;
+                margin-top: 5px !important;
+                margin-bottom: 10px;
+                opacity: 1;
+                transform: none;
+                visibility: visible;
+                display: none;
+                box-shadow: none;
+                border: none;
+            }
+
+            .dropdown.show .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-item {
+                margin: 0;
+                width: 100%;
+                background-color: transparent;
+                padding-left: 40px;
+            }
+
+            /* Show mobile Get Started button in menu */
+            .mobile-get-started {
+                display: flex !important;
+                align-items: center;
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+
+            .mobile-get-started .register-btn {
+                /* width: 100%; */
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-section {
+                padding: 35px 0;
+            }
+
+            .navbar-brand .logo-text .main-text {
+                font-size: 20px;
+            }
+
+            .navbar-brand .logo-text .sub-text {
+                font-size: 11px;
+            }
+
+            .navbar-brand img {
+                height: 38px;
+                width: 38px;
+            }
+
+            .footer-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-column {
+                margin-bottom: 30px;
+            }
+
+            .about-content {
+                padding-left: 0;
+                margin-top: 30px;
+            }
+
+            .footer-title {
+                font-size: 17px;
+            }
+
+            .footer-image {
+                height: 70px;
+            }
+        }
+
+        /* Mobile devices */
+        @media (max-width: 767px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            h4 {
+                font-size: 19px;
+            }
+
+            .hero-section {
+                padding: 50px 0;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .stat-item {
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .navbar-brand .logo-text .main-text {
+                font-size: 18px;
+            }
+
+            .footer-images {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .footer-image {
+                height: 60px;
+            }
+
+            section {
+                padding: 30px 0;
+            }
+
+            .footer-title {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .mobile-dark-mode-toggle,
+            .dark-mode-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .navbar-brand img {
+                height: 35px;
+                width: 35px;
+                margin-right: 8px;
+            }
+
+            .navbar-brand .logo-text .main-text {
+                font-size: 16px;
+            }
+
+            .navbar-brand .logo-text .sub-text {
+                font-size: 10px;
+            }
+
+            .footer-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-image {
+                height: 50px;
+            }
+
+            .mobile-get-started .register-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .navbar-toggler {
+                width: 40px;
+                height: 40px;
+                padding: 6px 10px;
+            }
+
+            .mobile-dark-mode-toggle,
+            .dark-mode-toggle {
+                width: 36px;
+                height: 36px;
+                font-size: 15px;
+            }
+
+            .footer-title {
+                font-size: 15px;
+            }
+        }
+
+        /* Very small mobile devices */
+        @media (max-width: 360px) {
+            .navbar-brand .logo-text .sub-text {
+                display: none;
+            }
+
+            .navbar-brand .logo-text .main-text {
+                font-size: 15px;
+            }
+
+            .mobile-dark-mode-toggle,
+            .dark-mode-toggle {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+
+            .register-btn {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+
+            .footer-images {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-image {
+                height: 60px;
+            }
+
+            .mobile-get-started .register-btn {
+                padding: 7px 12px;
+                font-size: 13px;
+            }
+
+            .navbar-brand img {
+                height: 32px;
+                width: 32px;
+                margin-right: 6px;
+            }
+        }
+
+        /* Ensure footer columns have equal height content */
+        .new-footer .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .property-card,
+        .testimonial-card,
+        .about-image {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            background-color: #e55a2e;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .blog-hero {
+            position: relative;
+            /* height: 420px;
+  margin-bottom: 35px; */
+        }
+
+
+        .hero-text {
+            position: relative;
+            padding: 35px;
+            text-align: center;
+        }
+
+       
+
+       
+
+        .article-body img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .showcase-card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .showcase-card h5 {
+            font-size: 21px;
+        }
+
+        .expert-quote {
+            background: #005f6b;
+            color: white;
+            padding: 35px;
+            /* margin-bottom: 35px; */
+        }
+
+        .expert-quote blockquote p {
+            /* font-size: 26px; */
+            font-style: italic;
+        }
+
+       
+        .btn-primary {
+            background: #005f6b;
+            color: white;
+            padding: 10px 24px;
+            font-size: 18px;
+            border-radius: 8px;
+        }
+
+        .btn-styles {
+            background-color: var(--accent-color);
+            color: white !important;
+            padding: 15px 20px;
+            font-size: 16px;
+        }
+
+        .btn-styles,
+        .btn-styles:hover,
+        .btn-styles:focus,
+        .btn-styles:active,
+        .btn-styles:focus-visible {
+            background-color: var(--accent-color) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+            transform: none !important;
+            outline: none !important;
+            border: none !important;
+        }
+        /* Custom 40px gap between footer columns */
+.new-footer .row {
+    --bs-gutter-x: 40px;
+}
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/colored-logo[1].png" alt="Compass Housing Logo" height="45" width="45">
+                <div class="logo-text">
+                    Compass Housing <br>Society
+                </div>
+            </a>
+
+            <div class="mobile-toggle-container d-lg-none">
+                <button class="mobile-dark-mode-toggle" id="darkModeToggleMobile">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="custom-toggler-icon">
+                        <i class="fas fa-bars"></i>
+                        <i class="fas fa-times"></i>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation Menu - CENTER -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Home
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+                            <li><a class="dropdown-item" href="index.html">Home Screen</a></li>
+                            <li><a class="dropdown-item" href="home2.html">Home Details Page</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pricingDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Pricing
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="pricingDropdown">
+                            <li><a class="dropdown-item" href="pricing.html">Pricing Screen</a></li>
+                            <li><a class="dropdown-item" href="comingsoon.html">Coming Soon Page</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Blog
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="blogDropdown">
+                            <li><a class="dropdown-item" href="blog.html">Blog Screen</a></li>
+                            <li><a class="dropdown-item" href="blogpage.html">Blog-Details</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                            <li><a class="dropdown-item" href="service.html">Service Screen</a></li>
+                            <li><a class="dropdown-item" href="servicespage.html">Service Details Page</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <a href="getstarted.html" style="text-decoration: none;">
+                        <li class="nav-item d-lg-none mobile-get-started">
+                            <button class="register-btn">Get Started</button>
+                        </li>
+                    </a>
+                </ul>
+            </div>
+
+            <div class="navbar-actions d-none d-lg-flex">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="getstarted.html">
+                    <button class="register-btn">Get Started</button>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <section class="blog-hero">
+        <div class="hero-image"></div>
+        <div class="hero-text container">
+            <h1>The Future of Real Estate in Urban India</h1>
+            <p>
+                Explore how modern infrastructure, smart city planning, and lifestyle-oriented communities are reshaping
+                property value in India’s fastest-growing urban centers.
+            </p>
+        </div>
+    </section>
+    <section class="article-body container">
+        <div class="row">
+            <div class="col-lg-7 text-content">
+                <h2>Understanding Urban Property Appreciation</h2>
+                <p>
+                    Property value is influenced by infrastructure development such as metro lines,
+                    expressways, educational hubs, and healthcare access. Long-term demand is strongest
+                    in locations that are future-ready.
+                </p>
+                <p>
+                    Well-planned communities with open green spaces, security, and social amenities
+                    attract both families and investors, creating stability in price growth.
+                </p>
+            </div>
+
+            <div class="col-lg-5 image-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdLCZDFJTOMzmY01cdVTnCfbQ_EYbYw6iEzg&s"
+                    alt="Urban Real Estate" />
+            </div>
+        </div>
+    </section>
+    <section class="property-showcase container">
+        <h2>Featured Residential Projects</h2>
+        <div class="showcase-grid mt-4">
+            <div class="showcase-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzt-kTJQhEk74Slz-Vm0iEFCHxmMi2Gu4hXw&s"
+                    alt="Luxury Apartments" />
+                <h5>Luxury Apartments in Pune</h5>
+                <p>3BHK & 4BHK with smart amenities and integrated green zones.</p>
+            </div>
+            <div class="showcase-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzt-kTJQhEk74Slz-Vm0iEFCHxmMi2Gu4hXw&s"
+                    alt="Eco Estate" />
+                <h5>Eco Estate, Bangalore</h5>
+                <p>Sustainable homes with parks, cycling paths, and community hubs.</p>
+            </div>
+            <div class="showcase-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzt-kTJQhEk74Slz-Vm0iEFCHxmMi2Gu4hXw&s"
+                    alt="City View Residences" />
+                <h5>City View Residences, Hyderabad</h5>
+                <p>High-rise living with panoramic skyline views and modern leisure clubs.</p>
+            </div>
+        </div>
+    </section>
+    <section class="expert-quote">
+        <div class="container text-center">
+            <blockquote>
+                <p>
+                    “Real estate success is not just location — it’s the combination of smart planning,
+                    community design, and future-ready infrastructure.”
+                </p>
+                <footer>— Senior Real Estate Analyst</footer>
+            </blockquote>
+        </div>
+    </section>
+    <section class="comments-cta container text-center">
+        <h2>Join the Discussion</h2>
+        <p>Share your thoughts or questions about this article.</p>
+        <a href="contact.html">
+            <button class="btn btn-styles">Leave a Comment</button>
+        </a>
+    </section>
+
+
+  <footer class="new-footer">
+    <div class="container">
+        <div class="row g-5"> <!-- Added g-5 class for 40px gap between columns -->
+            <div class="col-lg-3 col-md-6 footer-column">
+                <h4 class="footer-title">Property Gallery</h4>
+                <div class="footer-images">
+                    <div class="footer-image">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Modern Apartment">
+                    </div>
+                    <div class="footer-image">
+                        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Luxury Villa">
+                    </div>
+                    <div class="footer-image">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Urban Condo">
+                    </div>
+                    <div class="footer-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Luxury Property">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2: Icon Links -->
+            <div class="col-lg-3 col-md-6 footer-column">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="home2.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="service.html"><i class="fas fa-cogs"></i> Services</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6 footer-column">
+                <h4 class="footer-title">Useful Links</h4>
+                <ul class="useful-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6 footer-column">
+                <h4 class="footer-title">Contact Info</h4>
+                <div class="footer-address">
+                    <p>
+                        <i class="fas fa-map-marker-alt icon-styles"></i>
+                        <span>
+                            Compass Housing Society<br>
+                            123 Real Estate Avenue<br>
+                            New York, NY 10001<br>
+                            United States
+                        </span>
+                    </p>
+                    <p><i class="fas fa-envelope icon-styles"></i> <span>info@compasshousing.com</span></p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/yourpage" class="social-link" title="Facebook"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/yourprofile" class="social-link" title="Twitter"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/yourprofile" class="social-link" title="Instagram"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/yourcompany" class="social-link" title="LinkedIn"
+                            target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2023 Compass Housing Society. All Rights Reserved. | Premium Real Estate
+                Solutions</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function setupDarkModeToggle(toggleId) {
+            const darkModeToggle = document.getElementById(toggleId);
+            if (!darkModeToggle) return;
+
+            darkModeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+
+                // Update all toggle buttons
+                const allToggles = document.querySelectorAll('.dark-mode-toggle, .mobile-dark-mode-toggle');
+                allToggles.forEach(toggle => {
+                    const icon = toggle.querySelector('i');
+                    if (document.body.classList.contains('dark-mode')) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                    }
+                });
+
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('dark-mode', 'enabled');
+                } else {
+                    localStorage.setItem('dark-mode', 'disabled');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (localStorage.getItem('dark-mode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+
+                const allToggles = document.querySelectorAll('.dark-mode-toggle, .mobile-dark-mode-toggle');
+                allToggles.forEach(toggle => {
+                    const icon = toggle.querySelector('i');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                });
+            }
+
+            setupDarkModeToggle('darkModeToggle');
+            setupDarkModeToggle('darkModeToggleMobile');
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('show.bs.dropdown', function () {
+                    dropdowns.forEach(otherDropdown => {
+                        if (otherDropdown !== dropdown) {
+                            const bsDropdown = bootstrap.Dropdown.getInstance(otherDropdown.querySelector('.dropdown-toggle'));
+                            if (bsDropdown) {
+                                bsDropdown.hide();
+                            }
+                        }
+                    });
+                });
+            });
+        });
+
+
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                        navbarToggler.classList.add('collapsed');
+                        navbarToggler.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        document.getElementById('scrollToTop').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.property-card, .testimonial-card, .about-image').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
